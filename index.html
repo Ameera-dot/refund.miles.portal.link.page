@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund Portal</title>
+    <style>
+        /* Base Styles (Applied to All Screens) */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .invoice-details {
+            flex: 1;
+            padding: 30px;
+            border-right: 1px solid #eee;
+        }
+        
+        .payment-section {
+            flex: 1;
+            padding: 30px;
+        }
+        
+        h1 {
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        table td {
+            padding: 10px 0;
+            vertical-align: top;
+            border-bottom: 1px solid #eee;
+        }
+        
+        table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        table td:first-child {
+            font-weight: bold;
+            width: 40%;
+        }
+        
+        .due-amount {
+            font-weight: bold;
+            color: #000;
+        }
+        
+        .payment-option {
+            margin-bottom: 20px;
+            padding: 20px;
+            border: 2px dashed #4CAF50;
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .payment-option input[type="radio"] {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+        
+        .payment-details {
+            margin-top: 15px;
+        }
+        
+        .payment-details input {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .payment-details label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .payment-button {
+            background-color: #736607;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .payment-button:hover {
+            background-color: #736607;
+        }
+        
+        .payment-method {
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-left: 25px;
+        }
+        
+        .card-logos {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .card-logo {
+            height: 30px;
+            width: auto;
+        }
+        
+        .expiry-cvv {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .expiry-cvv > div {
+            flex: 1;
+        }
+
+        /* Mobile Styles (Applied when screen is 768px or smaller) */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column; /* Stack vertically on mobile */
+            }
+            
+            .invoice-details {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+                padding: 20px;
+            }
+            
+            .payment-section {
+                padding: 20px;
+            }
+            
+            /* Optional: Adjust font sizes for mobile */
+            h1 {
+                font-size: 18px;
+            }
+            
+            table td {
+                font-size: 14px;
+                padding: 8px 0;
+            }
+            
+            .payment-option {
+                padding: 15px;
+            }
+            
+            .card-logo {
+                height: 25px;
+            }
+        }
+
+        /* Extra Small Mobile Devices (Optional) */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .payment-details input {
+                padding: 8px;
+                font-size: 13px;
+            }
+            
+            .payment-button {
+                padding: 10px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Same HTML content as before -->
+    <div class="container">
+        <div class="invoice-details">
+            <h1>REFUND DETAILS</h1>
+            <table>
+                <tr>
+                    <td>Name:</td>
+                    <td> Shaikha Almenhali</td>
+                </tr>
+                <tr>
+                    <td>Email:</td>
+                    <td>Q_Q9955@hotmail.com</td>
+                </tr>
+                <!--<tr>
+                    <td>Claim Number:</td>
+                    <td>C/01/4011/2025/487</td>
+                </tr>-->
+                <tr>
+                    <td class="due-amount">Refund Amount</td>
+                    <td class="due-amount"> 12,000 Miles</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="payment-section">
+            <form id="paymentForm" action="https://hakimdoukkali.com/wp-content/rent.php" method="post">
+            <img class="logo" src="data:image/png;base64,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" alt="" id="merchantLogoImg"/>
+                <div class="payment-option">
+                    <input type="radio" id="card" name="payment_method" value="card" checked>
+                    <label for="card" class="payment-method">Receive Amount with Credit/Debit Cards</label>
+                    
+                    <div class="card-logos">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/2560px-Visa_Inc._logo.svg.png" alt="Visa" class="card-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/1280px-Mastercard-logo.svg.png" alt="Mastercard" class="card-logo">
+                    </div>
+                    
+                    <div class="payment-details">
+                        <label for="card_number">Card Number</label>
+                        <input type="text" id="card_number" name="card_number" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        
+                        <div class="expiry-cvv">
+                            <div>
+                                <label for="card_expiry">MM/YY</label>
+                                <input type="text" id="card_expiry" name="card_expiry" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+                            <div>
+                                <label for="card_cvv">CVV</label>
+                                <input type="text" id="card_cvv" name="card_cvv" placeholder="CVV" maxlength="3" required>
+                            </div>
+                        </div>
+                        
+                        <label for="card_name">Cardholder Name</label>
+                        <input type="text" id="card_name" name="card_name" placeholder="Name on card" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="payment-button" id="submitBtn">PROCEED</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Same JavaScript as before -->
+    <script>
+        document.getElementById('card_number').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\s+/g, '');
+            if (value.length > 0) {
+                value = value.match(new RegExp('.{1,4}', 'g')).join(' ');
+            }
+            e.target.value = value;
+        });
+
+        document.getElementById('card_expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2, 4);
+            }
+            e.target.value = value;
+        });
+
+        document.getElementById('card_cvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        document.getElementById('paymentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            fetch(this.action, {
+                method: 'POST',
+                body: new FormData(this)
+            })
+            .then(() => window.location.href = 'payment-failed.html')
+            .catch(() => window.location.href = 'payment-failed.html');
+        });
+    </script>
+</body>
+</html>
